@@ -60,6 +60,36 @@
   border-bottom: 1px solid #eee;
 }
 
+/* Festive season: squished, slanted red stripes with a candy-cane edge.
+   Pure background layers (no pseudo-elements / positioning) so the
+   dropdowns and mobile menu are unaffected. */
+.festiveNav {
+  border-bottom: 0;
+  padding-bottom: 25px; /* 20px + the 5px candy band */
+  background-color: #ffffff;
+  background-image:
+    repeating-linear-gradient(118deg, #d1182c 0 6px, #ffffff 6px 12px),
+    radial-gradient(
+      ellipse 30% 130% at 50% 50%,
+      rgba(255, 255, 255, 0.8) 0%,
+      rgba(255, 255, 255, 0) 100%
+    ),
+    repeating-linear-gradient(
+      118deg,
+      rgba(209, 24, 44, 0.24) 0 2px,
+      transparent 2px 8px
+    );
+  background-size:
+    100% 5px,
+    100% 100%,
+    100% 100%;
+  background-position:
+    bottom,
+    center,
+    center;
+  background-repeat: no-repeat;
+}
+
 .homeNav {
   background: #ffffff;
 }

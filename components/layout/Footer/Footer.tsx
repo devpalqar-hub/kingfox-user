@@ -3,6 +3,8 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import styles from "./Footer.module.css";
+import SantaFigure from "@/components/festive/SantaFigure";
+import { FESTIVE_SEASON } from "@/lib/festive";
 import { getAllCategories } from "@/services/category.service";
 import { LuFacebook, LuInstagram } from "react-icons/lu";
 import {
@@ -42,7 +44,9 @@ const Footer = () => {
   return (
     <>
       {/* Trust Badges */}
-      <div className={styles.trustSection}>
+      <div
+        className={`${styles.trustSection} ${FESTIVE_SEASON ? styles.festiveTrust : ""}`}
+      >
         <div className={styles.trustContainer}>
           <div className={styles.trustCard}>
             <div className={styles.trustIcon}>
@@ -76,7 +80,7 @@ const Footer = () => {
         </div>
       </div>
       <footer
-        className={`${styles.footer} ${isWorkspace ? styles.hideOnMobileWorkspace : ""}`}
+        className={`${styles.footer} ${FESTIVE_SEASON ? styles.festiveFooter : ""} ${isWorkspace ? styles.hideOnMobileWorkspace : ""}`}
       >
         <div className={styles.container}>
           <div className={styles.grid}>
@@ -213,6 +217,7 @@ const Footer = () => {
         </div>
 
         <div className={styles.bottomSection}>
+          {FESTIVE_SEASON && <SantaFigure />}
           <p className={styles.copyright}>
             © 2026 KING FOX CLOTHING INDIA POWERED BY{" "}
             <a

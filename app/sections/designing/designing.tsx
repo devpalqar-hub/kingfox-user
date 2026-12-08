@@ -1,4 +1,6 @@
 "use client"
+import FestiveBackdrop, { festiveHostClass } from "@/components/festive/FestiveBackdrop";
+import { FESTIVE_SEASON } from "@/lib/festive";
 import styles from "./designing.module.css";
 // Try Shirt instead of Hanger for a cleaner apparel look
 import { Shirt, Palette, ShoppingBag } from "lucide-react";
@@ -24,7 +26,20 @@ const Designing = () => {
   ];
 
   return (
-    <section id="designing-section" className={styles.container}>
+    <section
+      id="designing-section"
+      className={`${styles.container} ${FESTIVE_SEASON ? festiveHostClass : ""}`}
+    >
+      {FESTIVE_SEASON && (
+        <FestiveBackdrop
+          gifts={[
+            { sprite: "giftGreen", side: "left", inset: "5vw", drop: 70, size: 64 },
+            { sprite: "giftRed", side: "left", inset: "11vw", drop: 26, size: 48, desktopOnly: true },
+            { sprite: "giftRed", side: "right", inset: "6vw", drop: 118, size: 62 },
+            { sprite: "giftNavy", side: "right", inset: "12vw", drop: 44, size: 50, desktopOnly: true },
+          ]}
+        />
+      )}
       <header className={styles.header}>
         <p className={styles.subtext}>UNLOCK YOUR CREATIVITY</p>
         <h1 className={styles.title}>

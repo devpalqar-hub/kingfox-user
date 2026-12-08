@@ -21,6 +21,7 @@ import { getAllCategories } from "@/services/category.service";
 import { getProducts } from "@/services/product.service";
 
 import styles from "./Header.module.css";
+import { FESTIVE_SEASON } from "@/lib/festive";
 import { Campaign, getCampaignsAPI } from "@/services/campaign.service";
 
 type Category = {
@@ -277,7 +278,9 @@ const Header = () => {
       )}
 
       {/* NAVBAR */}
-      <nav className={styles.mainHeader}>
+      <nav
+        className={`${styles.mainHeader} ${FESTIVE_SEASON ? styles.festiveNav : ""}`}
+      >
         {/* HAMBURGER */}
         <div
           className={styles.hamburger}

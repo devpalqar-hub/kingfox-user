@@ -1,0 +1,186 @@
+/* ═══════════════════════════════════════════
+   FESTIVE THEME — shared pieces
+   ═══════════════════════════════════════════ */
+.host {
+  --xmas-red: #d1182c;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Squished, slanted red stripes. Kept faint and faded out towards the
+   middle so product cards and copy stay clean. */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.stripes {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    118deg,
+    rgba(209, 24, 44, 0.12) 0 2px,
+    transparent 2px 10px
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 75% 70% at 50% 55%,
+    transparent 35%,
+    #000 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 75% 70% at 50% 55%,
+    transparent 35%,
+    #000 100%
+  );
+}
+
+/* Candy-cane ribbon along the top edge that the gifts hang from. */
+.candyBand {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background: repeating-linear-gradient(
+    118deg,
+    var(--xmas-red) 0 7px,
+    #ffffff 7px 14px
+  );
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* ── Hanging gifts ───────────────────────── */
+.gift {
+  position: absolute;
+  top: 7px; /* just under the candy band */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0;
+  animation: giftSway var(--sway-dur, 4.2s) ease-in-out var(--sway-delay, 0s)
+    infinite alternate;
+}
+
+.giftString {
+  width: 1.5px;
+  height: var(--drop, 80px);
+  background: linear-gradient(#c9a54a, #8a6a1f);
+}
+
+.giftImg {
+  /* Never wider than ~3.8vw so gifts stay inside the side gutters. */
+  --s: min(var(--size, 54px), 3.8vw);
+  display: block;
+  width: var(--s);
+  height: var(--s);
+  margin-top: calc(var(--s) * -0.12); /* string meets the bow knot */
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.18));
+}
+
+@keyframes giftSway {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+
+/* Hidden on tablets and phones, where the side gutters are too narrow. */
+@media (max-width: 1100px) {
+  .hideBelowLg {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .gift {
+    display: none;
+  }
+
+  .stripes {
+    background: repeating-linear-gradient(
+      118deg,
+      rgba(209, 24, 44, 0.07) 0 2px,
+      transparent 2px 11px
+    );
+  }
+
+  .candyBand {
+    height: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gift {
+    animation: none;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   FOOTER SANTA
+   ═══════════════════════════════════════════ */
+.santa {
+  position: absolute;
+  right: clamp(16px, 5vw, 96px);
+  bottom: 100%; /* stands on the footer's bottom rule */
+  width: clamp(110px, 9vw, 150px);
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.12));
+}
+
+.santaWave {
+  transform-box: view-box;
+  transform-origin: 156px 150px; /* right shoulder */
+  animation: santaWave 2.4s ease-in-out infinite;
+}
+
+.santaBody {
+  transform-box: view-box;
+  transform-origin: 110px 350px; /* feet */
+  animation: santaBob 2.4s ease-in-out infinite;
+}
+
+@keyframes santaWave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-14deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+  75% {
+    transform: rotate(-10deg);
+  }
+}
+
+@keyframes santaBob {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.985);
+  }
+}
+
+@media (max-width: 1024px) {
+  .santa {
+    width: 96px;
+    right: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .santaWave,
+  .santaBody {
+    animation: none;
+  }
+}

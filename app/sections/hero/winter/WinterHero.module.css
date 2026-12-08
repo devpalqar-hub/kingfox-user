@@ -1,0 +1,543 @@
+/* ═══════════════════════════════════════════
+   WINTER HERO
+   ═══════════════════════════════════════════ */
+.hero {
+  --xmas-red: #d1182c;
+  --xmas-red-bright: #ff3b4e;
+  --xmas-red-deep: #a10f22;
+  --snow: #ffffff;
+  --night: 8, 17, 33; /* rgb triplet for the scrim */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  /* Fill the screen below the header, but grow (never clip) if the copy needs more room. */
+  min-height: clamp(560px, calc(100svh - var(--site-header-offset, 80px)), 940px);
+  overflow: hidden;
+  background: rgb(var(--night));
+  color: var(--snow);
+  font-family: var(--font-jakarta);
+}
+
+.bg {
+  object-fit: cover;
+  object-position: 68% 10%; /* keep Santa's hat in frame on wide, short screens */
+  z-index: -3;
+  animation: heroZoom 14s var(--ease-out) both;
+}
+
+/* Deep winter-night wash on the left so red/white text reads on the bright sky. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(var(--night), 0.9) 0%,
+      rgba(var(--night), 0.78) 26%,
+      rgba(var(--night), 0.42) 46%,
+      rgba(var(--night), 0) 64%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(var(--night), 0.45) 0%,
+      rgba(var(--night), 0) 30%
+    );
+}
+
+.snow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ── Copy ─────────────────────────────────── */
+.content {
+  width: 100%;
+  /* Anchored to the left edge (not a centred container) so the headline owns the left side. */
+  padding: 48px clamp(24px, 6vw, 120px);
+}
+
+.content > * {
+  max-width: 600px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 22px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--xmas-red);
+  color: var(--snow);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  box-shadow: 0 8px 24px rgba(209, 24, 44, 0.35);
+}
+
+.eyebrowIcon {
+  animation: spinSlow 9s linear infinite;
+}
+
+.title {
+  margin: 0 0 22px;
+  font-family: var(--font-bebas);
+  font-weight: 700;
+  /* Width-driven so "OFF-DUTY" spans roughly the left third of the screen;
+     the svh cap stops it outgrowing short laptop screens. */
+  max-width: none !important;
+  font-size: clamp(80px, min(11.2vw, 19svh), 230px);
+  line-height: 0.86;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--snow);
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.35);
+}
+
+.titleAccent {
+  color: var(--xmas-red-bright);
+  text-shadow:
+    0 2px 0 var(--xmas-red-deep),
+    0 6px 30px rgba(209, 24, 44, 0.45);
+}
+
+.sub {
+  margin: 0 0 32px;
+  max-width: 440px !important;
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.subAccent {
+  color: var(--snow);
+  font-weight: 700;
+}
+
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.ctaPrimary,
+.ctaSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 28px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    transform 0.25s var(--ease-out),
+    box-shadow 0.25s var(--ease-out),
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.ctaPrimary {
+  position: relative;
+  overflow: hidden;
+  background: var(--xmas-red);
+  color: var(--snow);
+  box-shadow: 0 12px 30px rgba(209, 24, 44, 0.45);
+}
+
+/* A soft frost shine sweeps across the primary CTA. */
+.ctaPrimary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  animation: shine 4.5s ease-in-out 2s infinite;
+}
+
+.ctaPrimary svg {
+  transition: transform 0.25s var(--ease-out);
+}
+
+.ctaPrimary:hover {
+  background: var(--xmas-red-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(209, 24, 44, 0.55);
+}
+
+.ctaPrimary:hover svg {
+  transform: translateX(4px);
+}
+
+.ctaSecondary {
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  color: var(--snow);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(6px);
+}
+
+.ctaSecondary:hover {
+  background: var(--snow);
+  color: #111;
+  transform: translateY(-2px);
+}
+
+.ctaPrimary:focus-visible,
+.ctaSecondary:focus-visible {
+  outline: 2px solid var(--snow);
+  outline-offset: 3px;
+}
+
+.note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 26px 0 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.noteDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--xmas-red-bright);
+  box-shadow: 0 0 0 4px rgba(255, 59, 78, 0.22);
+}
+
+/* Staggered entrance */
+.reveal {
+  opacity: 0;
+  animation: fadeUp 0.8s var(--ease-out) var(--d, 0s) forwards;
+}
+
+/* ═══════════════════════════════════════════
+   PULL-CORD CANDY CANE
+   ═══════════════════════════════════════════ */
+.caneRig {
+  --cord: 46px;
+  --pull: 0px;
+  position: absolute;
+  top: 0;
+  right: clamp(18px, 6vw, 110px);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transform-origin: 29px 0;
+  touch-action: none;
+}
+
+/* Striped baker's twine the cane hangs from */
+.cord {
+  width: 3px;
+  height: calc(var(--cord) + var(--pull));
+  margin-left: 27.5px;
+  margin-bottom: -18px; /* tuck under the bow */
+  border-radius: 2px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--xmas-red) 0 3px,
+    #fff 3px 6px
+  );
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.caneButton {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.caneButton:active {
+  cursor: grabbing;
+}
+
+.caneButton:focus-visible {
+  outline: 2px dashed var(--snow);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.caneSvg {
+  display: block;
+  width: 72px;
+  height: auto;
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.35));
+  transition: transform 0.3s var(--ease-out);
+}
+
+.caneButton:hover .caneSvg {
+  transform: translateY(4px);
+}
+
+/* States */
+.cane_idle {
+  animation: sway 3.6s ease-in-out infinite;
+}
+
+.cane_dragging .caneSvg {
+  transform: scaleY(1.03);
+}
+
+.cane_release {
+  animation: wobble 0.9s ease-out;
+}
+
+.cane_release .cord {
+  transition: height 0.6s cubic-bezier(0.34, 1.9, 0.5, 1);
+}
+
+.pullHint {
+  position: absolute;
+  top: calc(var(--cord) + 70px);
+  right: calc(100% + 6px);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--snow);
+  color: var(--xmas-red);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+  animation: hintBob 1.6s ease-in-out infinite;
+  transition: opacity 0.4s ease;
+}
+
+.pullHintHidden {
+  opacity: 0;
+}
+
+/* ═══════════════════════════════════════════
+   KEYFRAMES
+   ═══════════════════════════════════════════ */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroZoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes shine {
+  0%,
+  60% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes wobble {
+  0% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(-9deg);
+  }
+  40% {
+    transform: rotate(6deg);
+  }
+  60% {
+    transform: rotate(-3.5deg);
+  }
+  80% {
+    transform: rotate(1.5deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+
+@keyframes hintBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .scrim {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(var(--night), 0.9) 0%,
+        rgba(var(--night), 0.75) 38%,
+        rgba(var(--night), 0.3) 62%,
+        rgba(var(--night), 0) 80%
+      ),
+      linear-gradient(
+        0deg,
+        rgba(var(--night), 0.5) 0%,
+        rgba(var(--night), 0) 35%
+      );
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    align-items: flex-end;
+    min-height: clamp(600px, calc(100svh - var(--site-header-offset, 80px)), 820px);
+  }
+
+  .bg {
+    object-position: 66% 30%;
+  }
+
+  /* Text sits at the bottom on phones, so darken from the bottom up. */
+  .scrim {
+    background: linear-gradient(
+      0deg,
+      rgba(var(--night), 0.94) 0%,
+      rgba(var(--night), 0.82) 34%,
+      rgba(var(--night), 0.35) 58%,
+      rgba(var(--night), 0) 76%
+    );
+  }
+
+  /* Clear the fixed 72px bottom nav (components/BottomNav) on phones. */
+  .content {
+    padding: 0 20px calc(72px + env(safe-area-inset-bottom) + 24px);
+  }
+
+  .eyebrow {
+    margin-bottom: 16px;
+    font-size: 10.5px;
+    letter-spacing: 1.6px;
+  }
+
+  .title {
+    font-size: clamp(56px, 24vw, 120px);
+    margin-bottom: 14px;
+  }
+
+  .sub {
+    margin-bottom: 24px;
+    font-size: 15px;
+  }
+
+  .ctaRow {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .ctaPrimary,
+  .ctaSecondary {
+    width: 100%;
+    min-height: 52px;
+  }
+
+  .note {
+    margin-top: 18px;
+    justify-content: center;
+  }
+
+  .caneRig {
+    --cord: 24px;
+    right: 16px;
+    transform-origin: 22.5px 0;
+  }
+
+  /* Cane art is 56px wide here, so re-centre the cord on the bow (29/72). */
+  .cord {
+    margin-left: 21px;
+    margin-bottom: -14px;
+  }
+
+  .caneSvg {
+    width: 56px;
+  }
+
+  /* Sit beside the cord, up in the sky, rather than over Santa's face. */
+  .pullHint {
+    top: 6px;
+    padding: 5px 9px;
+    font-size: 9.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg,
+  .eyebrowIcon,
+  .ctaPrimary::after,
+  .cane_idle,
+  .cane_release,
+  .pullHint {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    animation: none;
+  }
+
+  .cane_release .cord {
+    transition: none;
+  }
+}

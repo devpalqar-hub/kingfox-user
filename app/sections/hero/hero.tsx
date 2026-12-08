@@ -2,6 +2,8 @@
 import React from "react";
 import Image from "next/image";
 import styles from "./hero.module.css";
+import WinterHero from "./winter/WinterHero";
+import { FESTIVE_SEASON } from "@/lib/festive";
 import { getAllCategories } from "@/services/category.service";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -16,6 +18,9 @@ import {
   Tag,
   Link,
 } from "lucide-react";
+
+// Seasonal switch lives in lib/festive.ts (also drives header, sections and footer).
+const SHOW_WINTER_HERO = FESTIVE_SEASON;
 
 /* ── Bottom scrolling features bar ── */
 const barFeatures = [
@@ -73,80 +78,86 @@ const Hero = () => {
   return (
     <div className={styles.wrapper}>
       {/* ── MAIN HERO ── */}
-      <section className={styles.heroContainer}>
-        {/* LEFT — white content panel */}
-        <div className={styles.leftPanel}>
-          <p className={styles.eyebrow}>OVERSIZED FIT. MAXIMUM COMFORT.</p>
+      {SHOW_WINTER_HERO ? (
+        <WinterHero />
+      ) : (
+        <section className={styles.heroContainer}>
+          {/* LEFT — white content panel */}
+          <div className={styles.leftPanel}>
+            <p className={styles.eyebrow}>OVERSIZED FIT. MAXIMUM COMFORT.</p>
 
-          <h1 className={styles.title}>
-            OVERSIZED
-            <br />
-            T&#8209;SHIRTS
-            <br />
-            &amp; PANTS
-          </h1>
+            <h1 className={styles.title}>
+              OVERSIZED
+              <br />
+              T&#8209;SHIRTS
+              <br />
+              &amp; PANTS
+            </h1>
 
-          <div className={styles.rule} />
+            <div className={styles.rule} />
 
-          <p className={styles.sub}>BUILT FOR COMFORT. STYLED FOR EVERYDAY.</p>
+            <p className={styles.sub}>
+              BUILT FOR COMFORT. STYLED FOR EVERYDAY.
+            </p>
 
-          <div className={styles.btnGroup}>
-            <button
-              className={styles.shopBtn}
-              onClick={() => router.push("/products")}
-            >
-              SHOP NOW &nbsp;&rarr;
-            </button>
-            <a
-              href="/design-studio/select"
-              className={styles.customizeBtn}
-              // onClick={handleCustomizeClick}
-            >
-              CUSTOMIZE YOUR TEE
-            </a>
+            <div className={styles.btnGroup}>
+              <button
+                className={styles.shopBtn}
+                onClick={() => router.push("/products")}
+              >
+                SHOP NOW &nbsp;&rarr;
+              </button>
+              <a
+                href="/design-studio/select"
+                className={styles.customizeBtn}
+                // onClick={handleCustomizeClick}
+              >
+                CUSTOMIZE YOUR TEE
+              </a>
+            </div>
+
+            {/* Inline feature icons */}
+            <div className={styles.inlineFeatures}>
+              {inlineFeatures.map((f, i) => (
+                <div key={i} className={styles.inlineFeatureItem}>
+                  <span className={styles.inlineIcon}>{f.icon}</span>
+                  <span className={styles.inlineText}>
+                    {f.line1}
+                    <br />
+                    {f.line2}
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
 
-          {/* Inline feature icons */}
-          <div className={styles.inlineFeatures}>
-            {inlineFeatures.map((f, i) => (
-              <div key={i} className={styles.inlineFeatureItem}>
-                <span className={styles.inlineIcon}>{f.icon}</span>
-                <span className={styles.inlineText}>
-                  {f.line1}
-                  <br />
-                  {f.line2}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
+          {/* RIGHT — split B&W panel with models */}
+          <div className={styles.rightPanel}>
+            <div className={styles.halfLight} />
+            <div className={styles.halfDark} />
 
-        {/* RIGHT — split B&W panel with models */}
-        <div className={styles.rightPanel}>
-          <div className={styles.halfLight} />
-          <div className={styles.halfDark} />
+            <div className={styles.modelsImageWrapper}>
+              <Image
+                src="/hero-models.png"
+                alt="Oversized streetwear — two models"
+                fill
+                priority
+                className={styles.modelsImage}
+                sizes="(max-width: 768px) 100vw, 60vw"
+              />
+            </div>
 
-          <div className={styles.modelsImageWrapper}>
-            <Image
-              src="/hero-models.png"
-              alt="Oversized streetwear — two models"
-              fill
-              priority
-              className={styles.modelsImage}
-              sizes="(max-width: 768px) 100vw, 60vw"
-            />
+            {/* Vertical brand tagline — far right edge */}
+            <div className={styles.verticalTagline}>
+              <span>SIMPLE</span>
+              <span className={styles.vdot}>&middot;</span>
+              <span>CLEAN</span>
+              <span className={styles.vdot}>&middot;</span>
+              <span>TIMELESS</span>
+            </div>
           </div>
-
-          {/* Vertical brand tagline — far right edge */}
-          <div className={styles.verticalTagline}>
-            <span>SIMPLE</span>
-            <span className={styles.vdot}>&middot;</span>
-            <span>CLEAN</span>
-            <span className={styles.vdot}>&middot;</span>
-            <span>TIMELESS</span>
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* ── FEATURES BAR ── */}
       <div className={styles.featuresBar}>

@@ -316,3 +316,174 @@
     }
 
 }
+/* ═══════════════════════════════════════════════════════════
+   FESTIVE SEASON (lib/festive.ts) — red & white footer theme.
+   Everything below is scoped to .festiveTrust / .festiveFooter,
+   so the regular footer is untouched when the season is off.
+   ═══════════════════════════════════════════════════════════ */
+
+/* Trust badges: snowy white into a blush of red, red icons. */
+.festiveTrust {
+  background: linear-gradient(180deg, #ffffff 0%, #fff4f5 55%, #ffe3e6 100%);
+  border-top: 1px solid #f6d5d9;
+  border-bottom: 0;
+}
+
+.festiveTrust .trustIcon {
+  background: linear-gradient(145deg, #e3293d 0%, #a10f22 100%);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 12px 28px rgba(209, 24, 44, 0.28);
+}
+
+.festiveTrust .trustCard h3 {
+  color: #b3132a;
+}
+
+.festiveTrust .trustCard p {
+  color: #6b3a40;
+}
+
+/* Footer body: deep festive red gradient. A soft "moonlight" glow sits
+   behind the Santa (bottom right) so his red suit doesn't vanish. */
+.festiveFooter {
+  --santa-glow-x: clamp(60px, 11vw, 190px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-top: 0;
+  color: #ffffff;
+  background:
+    radial-gradient(
+      circle 210px at right var(--santa-glow-x) bottom 200px,
+      rgba(255, 255, 255, 0.42) 0%,
+      rgba(255, 255, 255, 0.14) 55%,
+      rgba(255, 255, 255, 0) 100%
+    ),
+    linear-gradient(160deg, #6e0914 0%, #a3112a 42%, #d1182c 100%);
+}
+
+/* Squished white slanted stripes over the red. */
+.festiveFooter::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0.07) 0 2px,
+    transparent 2px 10px
+  );
+}
+
+/* Candy-cane band along the top edge. */
+.festiveFooter::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7px;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    118deg,
+    #ffffff 0 7px,
+    #d1182c 7px 14px
+  );
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+.festiveFooter .title,
+.festiveFooter .arrow {
+  color: #ffffff;
+}
+
+.festiveFooter .link,
+.festiveFooter .addressText {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.festiveFooter .link:hover {
+  color: #ffffff;
+}
+
+.festiveFooter .socialIcon {
+  border-color: rgba(255, 255, 255, 0.85);
+  background: transparent;
+  color: #ffffff;
+}
+
+.festiveFooter .socialIcon:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #c8102e;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* Bottom strip = snowy ground the Santa stands on, with a drift edge. */
+.festiveFooter .bottomSection {
+  position: relative;
+  border-top: 0;
+  background: linear-gradient(180deg, #ffffff 0%, #fbeef0 100%);
+}
+
+.festiveFooter .bottomSection::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1px);
+  height: 26px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 26' preserveAspectRatio='none'%3E%3Cpath d='M0 26V14C60 4 120 2 190 10s130 12 200 4 140-14 210-6 130 14 200 6 140-12 210-4 120 10 190 2V26Z' fill='%23ffffff'/%3E%3C/svg%3E")
+    center bottom / 100% 100% no-repeat;
+}
+
+.festiveFooter .copyright {
+  color: #9b0d20;
+}
+
+/* Santa stands in the snow; a white outline glow keeps him crisp on red. */
+.festiveFooter .bottomSection > svg {
+  bottom: calc(100% - 6px);
+  filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.95))
+    drop-shadow(0 0 18px rgba(255, 255, 255, 0.45))
+    drop-shadow(0 10px 12px rgba(0, 0, 0, 0.25));
+}
+
+@media (max-width: 1024px) {
+  .festiveFooter {
+    --santa-glow-x: 150px;
+  }
+
+  /* Room for the Santa above the snow once the columns become an accordion. */
+  .festiveFooter .grid {
+    margin-bottom: 170px;
+  }
+
+  .festiveFooter .title {
+    border-bottom-color: rgba(255, 255, 255, 0.22);
+  }
+
+  /* Keep him clear of the floating WhatsApp button (fixed bottom-right). */
+  .festiveFooter .bottomSection > svg {
+    right: 96px;
+  }
+}
+
+/* Phones (any season): the fixed BottomNav (72px, shown below 768px) covered
+   the end of the footer. Extend the bottom strip underneath it. */
+@media (max-width: 767px) {
+  .bottomSection {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom) + 18px);
+  }
+
+  /* Wrap the copyright into the middle so the floating WhatsApp button
+     (fixed, bottom-right) never sits on top of it. */
+  .copyright {
+    max-width: calc(100% - 150px);
+    line-height: 1.9;
+    text-align: center;
+  }
+}

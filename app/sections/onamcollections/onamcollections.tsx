@@ -1,5 +1,7 @@
 "use client";
 
+import FestiveBackdrop, { festiveHostClass } from "@/components/festive/FestiveBackdrop";
+import { FESTIVE_SEASON } from "@/lib/festive";
 import React, { useEffect, useRef, useState } from "react";
 import ProductCard from "@/components/productcard/productcard";
 import styles from "./onamcollections.module.css";
@@ -102,7 +104,16 @@ const OnamCollections = () => {
     if (!products || products.length === 0) return null;
 
     return (
-        <section className={styles.section}>
+        <section className={`${styles.section} ${FESTIVE_SEASON ? festiveHostClass : ""}`}>
+            {FESTIVE_SEASON && (
+                <FestiveBackdrop
+                    gifts={[
+                        { sprite: "giftRed", side: "left", inset: "1vw", drop: 64 },
+                        { sprite: "giftNavy", side: "right", inset: "0.8vw", drop: 30, size: 46 },
+                        { sprite: "giftGreen", side: "right", inset: "3.6vw", drop: 112, desktopOnly: true },
+                    ]}
+                />
+            )}
             <div className={styles.header}>
                 <h2 className={styles.title}>GRAPHIC COLLECTIONS</h2>
             </div>

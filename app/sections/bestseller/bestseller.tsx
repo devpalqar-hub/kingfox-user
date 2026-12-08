@@ -1,5 +1,7 @@
 "use client";
 
+import FestiveBackdrop, { festiveHostClass } from "@/components/festive/FestiveBackdrop";
+import { FESTIVE_SEASON } from "@/lib/festive";
 import React, { useEffect, useRef, useState } from "react";
 import ProductCard from "@/components/productcard/productcard";
 import styles from "./bestseller.module.css";
@@ -79,7 +81,16 @@ const Bestseller = () => {
   if (!products || products.length === 0) return null;
 
   return (
-    <section className={styles.section}>
+    <section className={`${styles.section} ${FESTIVE_SEASON ? festiveHostClass : ""}`}>
+      {FESTIVE_SEASON && (
+        <FestiveBackdrop
+          gifts={[
+            { sprite: "giftNavy", side: "left", inset: "1vw", drop: 96 },
+            { sprite: "giftRed", side: "right", inset: "3.6vw", drop: 24, size: 44, desktopOnly: true },
+            { sprite: "giftGreen", side: "right", inset: "0.8vw", drop: 150 },
+          ]}
+        />
+      )}
       {/* HEADER */}
       <div className={styles.header}>
         <button className={`${styles.navButton} ${styles.mobileNavButton}`} onClick={scrollLeft}><FaArrowLeft/></button>
