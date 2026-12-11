@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import ProductCard from "@/components/productcard/productcard";
 // Same layout as Limited Deals, so the tag rows on the home page match.
 import styles from "../limiteddeals/limited.module.css";
@@ -13,7 +13,6 @@ import {
 import type { Product } from "@/types/product";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
-import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import { OFFER_COLLECTION_TAG, tagProductsHref } from "@/lib/tags";
 
 const OfferCollections = () => {
@@ -22,7 +21,6 @@ const OfferCollections = () => {
   const router = useRouter();
   const { user } = useAuth();
 
-  const scrollRef = useRef<HTMLDivElement>(null);
 
   // 🔥 FETCH PRODUCTS
   useEffect(() => {
@@ -91,31 +89,16 @@ const OfferCollections = () => {
     }
   };
 
-  // 🔥 SCROLL
-  const scrollLeft = () => {
-    scrollRef.current?.scrollBy({ left: -400, behavior: "smooth" });
-  };
-
-  const scrollRight = () => {
-    scrollRef.current?.scrollBy({ left: 400, behavior: "smooth" });
-  };
-
   if (!products || products.length === 0) return null;
 
   return (
     <section className={styles.section} id="offer-collections">
       <div className={styles.header}>
         <h2 className={styles.title}>OFFER COLLECTIONS</h2>
-
-        {/* 🔥 ARROWS */}
-        <div className={styles.navButtons}>
-          <button onClick={scrollLeft}><FaArrowLeft /></button>
-          <button onClick={scrollRight}><FaArrowRight /></button>
-        </div>
       </div>
 
       {/* 🔥 CAROUSEL */}
-      <div className={styles.grid} ref={scrollRef}>
+      <div className={styles.grid}>
         {products.map((product) => (
           <div className={styles.cardWrapper} key={product.id}>
             <ProductCard
