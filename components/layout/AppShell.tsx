@@ -8,8 +8,7 @@ import Footer from "@/components/layout/Footer/Footer";
 import { ToastProvider } from "@/context/ToastContext";
 import { ConfirmProvider } from "@/context/ConfirmContext";
 import BottomNav from "@/components/BottomNav";
-
-import CouponAnnouncementBanner from "@/components/coupons/CouponAnnouncementBanner";
+import MetaPixelUserSync from "@/components/MetaPixelUserSync";
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -24,11 +23,9 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     <ToastProvider>
       <ConfirmProvider>
         <AuthProvider>
-          {isCouponPage && <CouponAnnouncementBanner />}
+          <MetaPixelUserSync />
           {!hideHeader && <Header />}
-          <div className={isCouponPage ? "pt-0" : ""}>
-            {children}
-          </div>
+          {children}
           {!hideFooter && <Footer />}
           {!hideBottomNav && <BottomNav />}
         </AuthProvider>
