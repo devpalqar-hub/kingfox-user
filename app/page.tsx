@@ -34,12 +34,12 @@ export default function HomePage() {
         ]}
       />
       <Hero />
-      <OnamCollections />
       <OfferCollections />
       <Banners />
       <Collections />
       <BestSeller />
       <Cards />
+      <OnamCollections />
       <HotDeals />
       <LimitedDeals />
       <Designing />

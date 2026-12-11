@@ -14,9 +14,7 @@ import type { Product } from "@/types/product";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
-
-/** Tag used in the admin panel to put a product into this row. */
-export const OFFER_COLLECTIONS_TAG = "OFFER COLLECTIONS";
+import { OFFER_COLLECTION_TAG, tagProductsHref } from "@/lib/tags";
 
 const OfferCollections = () => {
   const [products, setProducts] = useState<Product[]>([]);
@@ -32,7 +30,7 @@ const OfferCollections = () => {
       try {
         const res = await getProducts({
           limit: 20, // 🔥 IMPORTANT
-          tags: [OFFER_COLLECTIONS_TAG],
+          tags: [OFFER_COLLECTION_TAG],
         });
 
         setProducts(res.items || []);
@@ -138,11 +136,7 @@ const OfferCollections = () => {
       <div className={styles.viewAllWrapper}>
         <button
           className={styles.viewAll}
-          onClick={() =>
-            router.push(
-              `/products?tag=${encodeURIComponent(OFFER_COLLECTIONS_TAG)}`,
-            )
-          }
+          onClick={() => router.push(tagProductsHref(OFFER_COLLECTION_TAG))}
         >
           VIEW ALL PRODUCTS
         </button>

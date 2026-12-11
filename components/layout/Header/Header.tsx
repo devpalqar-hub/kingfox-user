@@ -22,6 +22,7 @@ import { getProducts } from "@/services/product.service";
 
 import styles from "./Header.module.css";
 import { FESTIVE_SEASON } from "@/lib/festive";
+import { OFFER_COLLECTION_TAG, tagProductsHref } from "@/lib/tags";
 import { Campaign, getCampaignsAPI } from "@/services/campaign.service";
 
 type Category = {
@@ -339,6 +340,11 @@ const Header = () => {
           <li>
             <Link href="/new-arrivals">NEW ARRIVALS</Link>
           </li>
+          <li>
+            <Link href={tagProductsHref(OFFER_COLLECTION_TAG)}>
+              OFFER COLLECTIONS
+            </Link>
+          </li>
           {oversizedCategory && (
             <li>
               <Link href={`/products?categoryId=${oversizedCategory.id}`}>
@@ -640,6 +646,13 @@ const Header = () => {
           <div className={styles.drawerNavItem}>
             <Link href="/new-arrivals" onClick={closeDrawer}>
               NEW ARRIVALS
+            </Link>
+          </div>
+
+          {/* OFFER COLLECTIONS */}
+          <div className={styles.drawerNavItem}>
+            <Link href={tagProductsHref(OFFER_COLLECTION_TAG)} onClick={closeDrawer}>
+              OFFER COLLECTIONS
             </Link>
           </div>
 
