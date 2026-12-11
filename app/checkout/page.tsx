@@ -214,8 +214,9 @@ export default function CheckoutPage() {
           ...prev,
           firstName: first || "",
           lastName: rest.join(" ") || "",
-          email: data.email,
-          phone: data.phone,
+          // Biller-created customers may have no email (or phone) on file.
+          email: data.email ?? "",
+          phone: data.phone ?? "",
         }));
       } catch (error) {
         console.error(error);
@@ -351,7 +352,7 @@ export default function CheckoutPage() {
         ? await checkoutAPI({
             isCartPurchase: true,
             customerName: fullName,
-            customerEmail: form.email,
+            customerEmail: trimmedEmail || undefined,
             customerPhone: normalizedPhone,
             paymentMethod,
             shippingAddress: fullAddress,
@@ -460,7 +461,9 @@ export default function CheckoutPage() {
               type="email"
               placeholder="ALEX@KINGFOX.COM"
               value={form.email}
-              disabled={!!profile}
+              // Lock only when the account already has an email; customers
+              // created by a biller may not, so let them type one.
+              disabled={!!profile?.email?.trim()}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
             />
           </div>
