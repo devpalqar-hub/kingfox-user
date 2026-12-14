@@ -198,6 +198,10 @@ export default function Studio({ categoryId }: { categoryId: string }) {
     opacity: 1,
   });
 
+  // The print area runs down to the hem, but new items should still start on
+  // the chest: place and size them within the top part of the area.
+  const chestHeightMm = Math.min(frame.heightMm, frame.widthMm * 1.27);
+
   const addText = () => {
     const t = {
       text: "YOUR TEXT",
@@ -222,7 +226,7 @@ export default function Studio({ categoryId }: { categoryId: string }) {
       width: size.width,
       height: size.height,
       x: Math.round((frame.widthMm - size.width) / 2),
-      y: Math.round((frame.heightMm - size.height) / 2),
+      y: Math.round((chestHeightMm - size.height) / 2),
     };
     addLayer(layer);
   };
@@ -240,8 +244,8 @@ export default function Studio({ categoryId }: { categoryId: string }) {
         // Start at 70% of the boundary, keeping the image's own proportions.
         let w = frame.widthMm * 0.7;
         let h = w / ratio;
-        if (h > frame.heightMm * 0.7) {
-          h = frame.heightMm * 0.7;
+        if (h > chestHeightMm * 0.7) {
+          h = chestHeightMm * 0.7;
           w = h * ratio;
         }
         const layer: ImageLayer = {
@@ -251,7 +255,7 @@ export default function Studio({ categoryId }: { categoryId: string }) {
           width: Math.round(w),
           height: Math.round(h),
           x: Math.round((frame.widthMm - w) / 2),
-          y: Math.round((frame.heightMm - h) / 2),
+          y: Math.round((chestHeightMm - h) / 2),
           asset: {
             assetId: uid(),
             originalUrl: url,
@@ -340,13 +344,19 @@ export default function Studio({ categoryId }: { categoryId: string }) {
   /** Exact print artwork (300 DPI, transparent) for one view. */
   const renderPrintPng = async (v: StudioView): Promise<string> => {
     const z = spec.zones[v]!;
+    const [widthMm, heightMm] = z.sizeMm;
     const content = layers[v] ?? [];
     await preloadLayerImages(content);
-    const canvas = document.createElement("canvas");
-    drawFrame(canvas, { widthMm: z.sizeMm[0], heightMm: z.sizeMm[1] }, content, {
-      scale: PRINT_PX_PER_MM,
-    });
-    return canvas.toDataURL("image/png");
+    const render = (scale: number) => {
+      const canvas = document.createElement("canvas");
+      drawFrame(canvas, { widthMm, heightMm }, content, { scale });
+      return canvas.toDataURL("image/png");
+    };
+    const full = render(PRINT_PX_PER_MM);
+    if (full.length > "data:,".length) return full;
+    // iPhone/iPad Safari can't draw a canvas this large and returns an empty
+    // image: use the highest resolution that fits in its 16.7 MP limit.
+    return render(Math.sqrt(16_000_000 / (widthMm * heightMm)));
   };
 
   const handleCheckout = async () => {

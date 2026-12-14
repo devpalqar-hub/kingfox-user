@@ -73,9 +73,10 @@ export const GARMENTS: Record<string, GarmentSpec> = {
     modelUrl: "/models/shirt_baked.glb",
     realHeightCm: 72,
     rotateYDeg: 0,
+    // Front/back run from the upper chest down to about 1.5 cm above the hem.
     zones: {
-      front: { centerCm: [0, 6], sizeMm: [280, 360] },
-      back: { centerCm: [0, 6], sizeMm: [280, 360] },
+      front: { centerCm: [0, -4], sizeMm: [280, 560] },
+      back: { centerCm: [0, -4.5], sizeMm: [280, 570] },
     },
   },
   oversized: {
@@ -86,8 +87,8 @@ export const GARMENTS: Record<string, GarmentSpec> = {
     realHeightCm: 74,
     rotateYDeg: 0,
     zones: {
-      front: { centerCm: [0, 6], sizeMm: [300, 380] },
-      back: { centerCm: [0, 6], sizeMm: [300, 380] },
+      front: { centerCm: [0, -4], sizeMm: [300, 580] },
+      back: { centerCm: [0, -4.5], sizeMm: [300, 590] },
     },
   },
   polo: {
@@ -97,8 +98,8 @@ export const GARMENTS: Record<string, GarmentSpec> = {
     realHeightCm: 70,
     rotateYDeg: 0,
     zones: {
-      front: { centerCm: [0, 4], sizeMm: [260, 320] },
-      back: { centerCm: [0, 4], sizeMm: [260, 320] },
+      front: { centerCm: [0, -4.5], sizeMm: [260, 490] },
+      back: { centerCm: [0, -6.5], sizeMm: [260, 530] },
     },
   },
   hoodie: {
@@ -108,8 +109,8 @@ export const GARMENTS: Record<string, GarmentSpec> = {
     realHeightCm: 72,
     rotateYDeg: 0,
     zones: {
-      front: { centerCm: [0, 6], sizeMm: [280, 300] },
-      back: { centerCm: [0, 4], sizeMm: [280, 360] },
+      front: { centerCm: [0, -6], sizeMm: [280, 540] },
+      back: { centerCm: [0, -6], sizeMm: [280, 560] },
     },
   },
   longsleeve: {
@@ -119,8 +120,8 @@ export const GARMENTS: Record<string, GarmentSpec> = {
     realHeightCm: 72,
     rotateYDeg: 0,
     zones: {
-      front: { centerCm: [0, 4], sizeMm: [280, 360] },
-      back: { centerCm: [0, 4], sizeMm: [280, 360] },
+      front: { centerCm: [0, -5.5], sizeMm: [280, 550] },
+      back: { centerCm: [0, -6], sizeMm: [280, 560] },
     },
   },
 };
