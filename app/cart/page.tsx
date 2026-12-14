@@ -9,6 +9,7 @@ import {
   Wallet,
   Nfc,
 } from "lucide-react";
+import { optimizedImage } from "@/lib/image";
 import styles from "./cart.module.css";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
@@ -140,7 +141,7 @@ const CartPage = () => {
                 <div key={item.cartItemId} className={styles.cartItem}>
                   <div className={styles.imageWrapper}>
                     <img
-                      src={getImageSrc(item.productImage)}
+                      src={optimizedImage(getImageSrc(item.productImage), 256)}
                       onError={(e) => {
                         e.currentTarget.src = "/placeholder-product.png";
                       }}
@@ -240,7 +241,7 @@ const CartPage = () => {
                       style={{ display: "flex", gap: "8px" }}
                     >
                       <img
-                        src={getImageSrc(customItem.frontImageUrl)}
+                        src={optimizedImage(getImageSrc(customItem.frontImageUrl), 256)}
                         onError={(e) => {
                           e.currentTarget.src = "/placeholder-product.png";
                         }}
@@ -249,7 +250,7 @@ const CartPage = () => {
                       />
                       {customItem.backImageUrl && (
                         <img
-                          src={getImageSrc(customItem.backImageUrl)}
+                          src={optimizedImage(getImageSrc(customItem.backImageUrl), 256)}
                           onError={(e) => {
                             e.currentTarget.src = "/placeholder-product.png";
                           }}
@@ -317,7 +318,7 @@ const CartPage = () => {
               <div key={item.variantId} className={styles.cartItem}>
                 <div className={styles.imageWrapper}>
                   <img
-                    src={getImageSrc(item.productImage)}
+                    src={optimizedImage(getImageSrc(item.productImage), 256)}
                     onError={(e) => {
                       e.currentTarget.src = "/placeholder-product.png";
                     }}

@@ -59,7 +59,8 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .hasAlternateImage:hover .productImage:first-of-type {
+  .hasAlternateImage:hover:has(.alternateProductImage)
+    .productImage:not(.alternateProductImage) {
     opacity: 0;
     transform: scale(1.015) translateY(-1.5%);
   }

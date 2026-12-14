@@ -1,5 +1,6 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
+import Image from "next/image";
 import { Star } from "lucide-react";
 import { FaHeart } from "react-icons/fa";
 import { FiHeart } from "react-icons/fi";
@@ -9,6 +10,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
 import { getProductPath } from "@/lib/product-path";
 import { OFFER_COLLECTION_TAG } from "@/lib/tags";
+import { isOptimizable } from "@/lib/image";
 
 import styles from "./productcard.module.css";
 
@@ -27,7 +29,12 @@ interface ProductCardProps {
   onWishlistToggle?: () => void;
   wishlistLoading?: boolean;
   tags?: any[];
+  /** Load this image right away (cards visible without scrolling). */
+  priority?: boolean;
 }
+
+// Card width on screen: 2 per row on phones, 3 on tablets, ~4 on desktop.
+const CARD_SIZES = "(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 320px";
 
 const ProductCard = ({
   id,
@@ -44,7 +51,11 @@ const ProductCard = ({
   onWishlistToggle,
   wishlistLoading,
   tags,
+  priority,
 }: ProductCardProps) => {
+  // The hover image is only downloaded once someone actually hovers.
+  const [hovered, setHovered] = useState(false);
+  const mainImage = image || "/placeholder-product.png";
   const router = useRouter();
   const { user } = useAuth();
   const { showToast } = useToast();
@@ -142,6 +153,9 @@ const ProductCard = ({
     <div
       className={styles.cardContainer}
       onClick={() => router.push(getProductPath({ id, slug }))}
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") setHovered(true);
+      }}
       style={{ cursor: "pointer" }}
     >
       <div
@@ -163,12 +177,23 @@ const ProductCard = ({
             ) : null}
           </div>
         )}
-        <img src={image} alt={name} className={styles.productImage} />
-        {alternateImage && (
-          <img
+        <Image
+          src={mainImage}
+          alt={name}
+          fill
+          sizes={CARD_SIZES}
+          priority={priority}
+          unoptimized={!isOptimizable(mainImage)}
+          className={styles.productImage}
+        />
+        {alternateImage && hovered && (
+          <Image
             src={alternateImage}
             alt=""
             aria-hidden="true"
+            fill
+            sizes={CARD_SIZES}
+            unoptimized={!isOptimizable(alternateImage)}
             className={`${styles.productImage} ${styles.alternateProductImage}`}
           />
         )}

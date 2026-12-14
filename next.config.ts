@@ -1,16 +1,18 @@
 import path from "path";
+import { IMAGE_HOSTS } from "./lib/image-hosts";
 
 /** @type {import('next').NextConfig} */
 
 const nextConfig = {
   images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "dev-palqar-bucket.s3.ap-south-1.amazonaws.com",
-      },
-    ],
-    unoptimized: true,
+    remotePatterns: IMAGE_HOSTS.map((hostname) => ({
+      protocol: "https" as const,
+      hostname,
+    })),
+    // WebP only: AVIF is smaller but about twice as slow to generate on first view.
+    formats: ["image/webp"] as "image/webp"[],
+    // Uploaded files get a new name each time, so resized copies can be kept long.
+    minimumCacheTTL: 60 * 60 * 24 * 31,
   },
   turbopack: {
     root: path.resolve(__dirname),

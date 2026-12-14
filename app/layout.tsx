@@ -46,19 +46,6 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={cn("font-sans", geist.variable)}>
-      <head>
-        <link rel="preconnect" href="https://googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="stylesheet"
-          href="https://googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
-        />
-
-      </head>
       <body
         className={`${jakarta.variable} ${space.variable} ${bebas.variable} ${inter.variable}`}
       >

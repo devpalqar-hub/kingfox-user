@@ -1,6 +1,7 @@
 "use client";
 
 import VoucherCard from "@/components/vouchercard/VoucherCard";
+import { optimizedImage } from "@/lib/image";
 import styles from "./profile.module.css";
 import { useEffect, useState } from "react";
 import { getProfileAPI } from "@/services/profile.service";
@@ -237,7 +238,7 @@ const ProfilePage = () => {
             <>
               {cartItems.slice(0, 2).map((item, i) => (
                 <div key={i} className={styles.cartItem}>
-                  <img src={item.productImage} />
+                  <img src={optimizedImage(item.productImage, 256)} />
                   <div>
                     <p>{item.productName}</p>
                     <span>
@@ -336,7 +337,7 @@ const ProfilePage = () => {
         <div className={styles.wishlistGrid}>
           {wishlist.map((item, i) => (
             <div key={i} className={styles.wishlistCard}>
-              <img src={item.image} />
+              <img src={optimizedImage(item.image, 256)} />
               <p>{item.name}</p>
               <span>{item.price}</span>
             </div>
