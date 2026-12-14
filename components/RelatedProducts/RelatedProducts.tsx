@@ -90,6 +90,7 @@ const RelatedProducts = ({ categoryId, currentProductId, tags }: Props) => {
             rating={4}
             image={product.images?.[0]}
             images={product.images}
+            tags={product.tags}
             colors={getProductColorOptions(product)}
           />
         ))}
