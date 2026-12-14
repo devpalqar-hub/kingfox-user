@@ -109,6 +109,7 @@ const OfferCollections = () => {
               rating={4}
               image={product.images?.[0]}
               images={product.images}
+              tags={product.tags}
               isWishlisted={wishlistIds.includes(product.id)}
               onWishlistToggle={() => handleWishlistToggle(product.id)}
             />

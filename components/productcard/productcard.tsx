@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
 import { getProductPath } from "@/lib/product-path";
+import { OFFER_COLLECTION_TAG } from "@/lib/tags";
 
 import styles from "./productcard.module.css";
 
@@ -60,6 +61,11 @@ const ProductCard = ({
   const isBestSeller = tags?.some((tag: any) => {
     const tagName = typeof tag === "string" ? tag : tag?.name;
     return tagName?.toUpperCase().trim() === "BEST SELLER";
+  });
+
+  const isOffer = tags?.some((tag: any) => {
+    const tagName = typeof tag === "string" ? tag : tag?.name;
+    return tagName?.toUpperCase().trim() === OFFER_COLLECTION_TAG;
   });
 
   const colorMap: Record<string, string> = {
@@ -143,11 +149,20 @@ const ProductCard = ({
           alternateImage ? styles.hasAlternateImage : ""
         }`}
       >
-        {isProductNew ? (
-          <span className={styles.newBadge}>NEW</span>
-        ) : isBestSeller ? (
-          <span className={styles.newBadge}>BEST SELLER</span>
-        ) : null}
+        {(isProductNew || isBestSeller || isOffer) && (
+          <div className={styles.badges}>
+            {isOffer && (
+              <span className={`${styles.newBadge} ${styles.offerBadge}`}>
+                OFFER
+              </span>
+            )}
+            {isProductNew ? (
+              <span className={styles.newBadge}>NEW</span>
+            ) : isBestSeller ? (
+              <span className={styles.newBadge}>BEST SELLER</span>
+            ) : null}
+          </div>
+        )}
         <img src={image} alt={name} className={styles.productImage} />
         {alternateImage && (
           <img
