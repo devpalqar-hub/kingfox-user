@@ -24,13 +24,13 @@ export const GARMENT_IMAGES: Record<string, Partial<Record<StudioView, GarmentIm
       "src": "/design-studio/garments/shirt-front.png",
       "width": 1228,
       "height": 1120,
-      "rect": [0.34041, 0.2, 0.31917, 0.45]
+      "rect": [0.34041, 0.2, 0.31917, 0.7]
     },
     "back": {
       "src": "/design-studio/garments/shirt-back.png",
       "width": 1228,
       "height": 1120,
-      "rect": [0.34041, 0.2, 0.31917, 0.45]
+      "rect": [0.34041, 0.2, 0.31917, 0.7125]
     }
   },
   "oversized": {
@@ -38,13 +38,13 @@ export const GARMENT_IMAGES: Record<string, Partial<Record<StudioView, GarmentIm
       "src": "/design-studio/garments/oversized-front.png?v=36",
       "width": 1104,
       "height": 1148,
-      "rect": [0.30978, 0.19512, 0.38043, 0.46341]
+      "rect": [0.30978, 0.19512, 0.38043, 0.70731]
     },
     "back": {
       "src": "/design-studio/garments/oversized-back.png?v=36",
       "width": 1104,
       "height": 1148,
-      "rect": [0.30978, 0.19512, 0.38043, 0.46341]
+      "rect": [0.30978, 0.19512, 0.38043, 0.71951]
     }
   },
   "polo": {
@@ -52,13 +52,13 @@ export const GARMENT_IMAGES: Record<string, Partial<Record<StudioView, GarmentIm
       "src": "/design-studio/garments/polo-front.png",
       "width": 937,
       "height": 1092,
-      "rect": [0.30575, 0.24359, 0.3885, 0.41026]
+      "rect": [0.30575, 0.24359, 0.3885, 0.62821]
     },
     "back": {
       "src": "/design-studio/garments/polo-back.png",
       "width": 937,
       "height": 1092,
-      "rect": [0.30575, 0.24359, 0.3885, 0.41026]
+      "rect": [0.30575, 0.24359, 0.3885, 0.67949]
     }
   },
   "hoodie": {
@@ -66,13 +66,13 @@ export const GARMENT_IMAGES: Record<string, Partial<Record<StudioView, GarmentIm
       "src": "/design-studio/garments/hoodie-front.png",
       "width": 1739,
       "height": 1120,
-      "rect": [0.38731, 0.2375, 0.22539, 0.375]
+      "rect": [0.38731, 0.2375, 0.22539, 0.675]
     },
     "back": {
       "src": "/design-studio/garments/hoodie-back.png",
       "width": 1739,
       "height": 1120,
-      "rect": [0.38731, 0.225, 0.22539, 0.45]
+      "rect": [0.38731, 0.225, 0.22539, 0.7]
     }
   },
   "longsleeve": {
@@ -80,13 +80,13 @@ export const GARMENT_IMAGES: Record<string, Partial<Record<StudioView, GarmentIm
       "src": "/design-studio/garments/longsleeve-front.png",
       "width": 1829,
       "height": 1120,
-      "rect": [0.39282, 0.225, 0.21436, 0.45]
+      "rect": [0.39282, 0.225, 0.21436, 0.6875]
     },
     "back": {
       "src": "/design-studio/garments/longsleeve-back.png",
       "width": 1829,
       "height": 1120,
-      "rect": [0.39282, 0.225, 0.21436, 0.45]
+      "rect": [0.39282, 0.225, 0.21436, 0.7]
     }
   }
 };
