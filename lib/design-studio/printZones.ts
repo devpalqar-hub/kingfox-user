@@ -32,7 +32,11 @@ export const VIEW_LABELS: Record<StudioView, string> = {
  */
 export const VIEW_BASES: Record<
   StudioView,
-  { out: [number, number, number]; right: [number, number, number]; rotationY: number }
+  {
+    out: [number, number, number];
+    right: [number, number, number];
+    rotationY: number;
+  }
 > = {
   front: { out: [0, 0, 1], right: [1, 0, 0], rotationY: 0 },
   back: { out: [0, 0, -1], right: [-1, 0, 0], rotationY: Math.PI },
@@ -58,7 +62,7 @@ export interface GarmentSpec {
   realHeightCm: number;
   /** Rotation about Y, in degrees, applied so the garment front faces +Z. */
   rotateYDeg: number;
-  /** Only the views listed here are offered in the studio. */
+  /** Only the views listed here are offered in the studio (front and back prints). */
   zones: Partial<Record<StudioView, PrintZone>>;
 }
 
@@ -72,23 +76,18 @@ export const GARMENTS: Record<string, GarmentSpec> = {
     zones: {
       front: { centerCm: [0, 6], sizeMm: [280, 360] },
       back: { centerCm: [0, 6], sizeMm: [280, 360] },
-      // Mid-sleeve band (|x| ≈ 28–34 cm): y ≈ 5–13, z centre ≈ −2.
-      left: { centerCm: [-2, 12], sizeMm: [70, 70] },
-      right: { centerCm: [2, 12], sizeMm: [70, 70] },
     },
   },
   oversized: {
     key: "oversized",
     label: "Oversized T-Shirt",
-    modelUrl: "/models/oversized-tee.glb",
+    // Use a new file name (or add ?v=) when the model changes, so browsers fetch it.
+    modelUrl: "/models/oversized-tee-arms.glb",
     realHeightCm: 74,
     rotateYDeg: 0,
     zones: {
       front: { centerCm: [0, 6], sizeMm: [300, 380] },
       back: { centerCm: [0, 6], sizeMm: [300, 380] },
-      // Upper drop-shoulder sleeve (|x| ≈ 31–39 cm): y ≈ 7–14, z centre ≈ +0.5.
-      left: { centerCm: [0.5, 12.5], sizeMm: [70, 70] },
-      right: { centerCm: [-0.5, 12.5], sizeMm: [70, 70] },
     },
   },
   polo: {
@@ -100,10 +99,6 @@ export const GARMENTS: Record<string, GarmentSpec> = {
     zones: {
       front: { centerCm: [0, 4], sizeMm: [260, 320] },
       back: { centerCm: [0, 4], sizeMm: [260, 320] },
-      // Sleeve faces measured from the baked mesh: outer shell y ≈ 4–17 cm,
-      // z centre ≈ −3 cm (sleeves angle slightly backwards).
-      left: { centerCm: [-3, 13.5], sizeMm: [80, 80] },
-      right: { centerCm: [3, 13.5], sizeMm: [80, 80] },
     },
   },
   hoodie: {
@@ -115,9 +110,6 @@ export const GARMENTS: Record<string, GarmentSpec> = {
     zones: {
       front: { centerCm: [0, 6], sizeMm: [280, 300] },
       back: { centerCm: [0, 4], sizeMm: [280, 360] },
-      // Upper arm of the A-pose sleeve (|x| ≈ 28–36 cm): y ≈ 1–9, z centre ≈ +3.
-      left: { centerCm: [3, 8], sizeMm: [80, 80] },
-      right: { centerCm: [-3, 8], sizeMm: [80, 80] },
     },
   },
   longsleeve: {
@@ -129,9 +121,6 @@ export const GARMENTS: Record<string, GarmentSpec> = {
     zones: {
       front: { centerCm: [0, 4], sizeMm: [280, 360] },
       back: { centerCm: [0, 4], sizeMm: [280, 360] },
-      // Upper arm of the A-pose sleeve (|x| ≈ 29–38 cm): y ≈ 2–10, z centre ≈ −1.6.
-      left: { centerCm: [-1.6, 9], sizeMm: [80, 80] },
-      right: { centerCm: [1.6, 9], sizeMm: [80, 80] },
     },
   },
 };
@@ -148,7 +137,10 @@ export const CATEGORY_TO_GARMENT: Record<string, string> = {
 };
 
 export function garmentForCategory(categoryId: string): GarmentSpec {
-  return GARMENTS[CATEGORY_TO_GARMENT[categoryId] ?? DEFAULT_GARMENT] ?? GARMENTS[DEFAULT_GARMENT];
+  return (
+    GARMENTS[CATEGORY_TO_GARMENT[categoryId] ?? DEFAULT_GARMENT] ??
+    GARMENTS[DEFAULT_GARMENT]
+  );
 }
 
 /** The views a garment actually supports, in display order. */

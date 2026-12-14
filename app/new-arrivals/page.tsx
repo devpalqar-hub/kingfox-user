@@ -274,7 +274,9 @@ const NewArrivals = () => {
       }
     };
 
-    loadAllColors();
+    // Up to 1000 products: wait so it doesn't compete with the first paint.
+    const timer = window.setTimeout(loadAllColors, 2500);
+    return () => window.clearTimeout(timer);
   }, [size, minPrice, maxPrice, categoryId, getAvailableColorOptions]);
 
   // Fetch reviews

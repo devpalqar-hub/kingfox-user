@@ -1,4 +1,5 @@
 "use client";
+import { optimizedImage } from "@/lib/image";
 import styles from "./wishlist.module.css";
 import {
   Heart,
@@ -413,7 +414,7 @@ export default function WishlistPage() {
             {newArrivals.map((item) => (
               <div key={item.id} className={styles.card}>
                 <div className={styles.imageWrapper}>
-                  <img src={item.images?.[0]} alt={getDisplayName(item)} />
+                  <img src={optimizedImage(item.images?.[0], 256)} alt={getDisplayName(item)} />
 
                   <div
                     className={styles.quickViewIcon}

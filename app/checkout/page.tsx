@@ -23,6 +23,7 @@ import { CartItem, CustomDesignCartItem } from "@/types/cart";
 import { OrderPreviewResponse } from "@/types/order";
 import { ProfileResponse } from "@/types/profile";
 
+import { optimizedImage } from "@/lib/image";
 import styles from "./checkout.module.css";
 
 type Branch = {
@@ -585,7 +586,7 @@ export default function CheckoutPage() {
             <div key={item.variantId} className={styles.productRow}>
               <div className={styles.productImg}>
                 <img
-                  src={getImageSrc(item.productImage)}
+                  src={optimizedImage(getImageSrc(item.productImage), 256)}
                   alt={item.productName}
                 />
               </div>
@@ -638,7 +639,7 @@ export default function CheckoutPage() {
             >
               <div className={styles.productImg}>
                 <img
-                  src={getImageSrc(item.frontImageUrl)}
+                  src={optimizedImage(getImageSrc(item.frontImageUrl), 256)}
                   alt={`${item.shirtType} Custom Design`}
                 />
               </div>

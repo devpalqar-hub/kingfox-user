@@ -394,7 +394,9 @@ const ProductsPage = ({ initialData }: ProductsPageProps) => {
       }
     };
 
-    loadAllColors();
+    // Up to 1000 products: wait so it doesn't compete with the first paint.
+    const timer = window.setTimeout(loadAllColors, 2500);
+    return () => window.clearTimeout(timer);
   }, [
     initialized,
     size,
@@ -698,9 +700,10 @@ const ProductsPage = ({ initialData }: ProductsPageProps) => {
                 <p>Try adjusting filters or explore new arrivals</p>
               </div>
             ) : (
-              products.map((product) => (
+              products.map((product, index) => (
                 <div key={product.id} className={styles.productCardFadeIn}>
                   <ProductCard
+                    priority={index < 4}
                     id={product.id}
                     slug={product.slug}
                     name={

@@ -294,7 +294,7 @@ const Header = () => {
         {/* LOGO */}
         <div className={styles.logo}>
           <Link href="/" onClick={closeDrawer}>
-            <img src="/logoImg.webp" alt="Logo" className={styles.logoImg} />
+            <img src="/_next/image?url=%2FlogoImg.webp&w=128&q=75" alt="Logo" className={styles.logoImg} />
           </Link>
           <span className={styles.logoText}>KINGFOX</span>
         </div>

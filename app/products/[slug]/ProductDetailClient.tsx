@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { optimizedImage } from "@/lib/image";
 import styles from "./productdetail.module.css";
 import {
   LuShieldCheck,
@@ -687,7 +688,7 @@ const ProductDetailClient = ({ initialProduct }: ProductDetailClientProps) => {
                   {isVideoUrl(img) ? (
                     <video src={img} muted playsInline />
                   ) : (
-                    <img src={img} alt={`view ${i}`} />
+                    <img src={optimizedImage(img, 256)} alt={`view ${i}`} loading="lazy" decoding="async" />
                   )}
                 </div>
               ))}
@@ -715,7 +716,12 @@ const ProductDetailClient = ({ initialProduct }: ProductDetailClientProps) => {
                 playsInline
               />
             ) : (
-              <img ref={zoomImgRef} src={mainMedia} alt={productDisplayName} />
+              <img
+                ref={zoomImgRef}
+                src={optimizedImage(mainMedia, 1080)}
+                alt={productDisplayName}
+                fetchPriority="high"
+              />
             )}
 
             {!isVideoUrl(mainMedia) && mainMedia && (
@@ -727,7 +733,7 @@ const ProductDetailClient = ({ initialProduct }: ProductDetailClientProps) => {
               >
                 <div className={styles.imageZoomLensInner}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img ref={zoomBigRef} src={mainMedia} alt="" draggable={false} />
+                  <img ref={zoomBigRef} src={optimizedImage(mainMedia, 1920)} alt="" loading="lazy" draggable={false} />
                 </div>
               </div>
             )}

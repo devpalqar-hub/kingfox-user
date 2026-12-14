@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState, useRef, useCallback } from "react";
 import Image from "next/image";
+import LazyVideo from "@/components/LazyVideo";
 import styles from "./card.module.css";
 import { getAllCampaigns } from "@/services/luckyDraw.service";
 import { useRouter } from "next/navigation";
@@ -58,14 +59,7 @@ function CampaignCard({
     >
       {/* Background image */}
       {item.image?.endsWith(".mp4") ? (
-        <video
-          src={item.image}
-          autoPlay
-          muted
-          loop
-          playsInline
-          className={styles.bgMedia}
-        />
+        <LazyVideo src={item.image} className={styles.bgMedia} />
       ) : (
         <Image
           src={
@@ -75,7 +69,6 @@ function CampaignCard({
           fill
           sizes="100vw"
           style={{ objectFit: "cover" }}
-          priority
         />
       )}
 

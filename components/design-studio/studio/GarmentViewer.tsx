@@ -1,9 +1,10 @@
 "use client";
 
-import { Suspense, useEffect, useMemo, useRef } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { OrbitControls, useGLTF } from "@react-three/drei";
 import { easing } from "maath";
+import { Shirt } from "lucide-react";
 import * as THREE from "three";
 import type { Layer } from "@/types/design-studio";
 import {
@@ -21,6 +22,7 @@ import {
   preloadLayerImages,
   type FrameSpec,
 } from "@/lib/design-studio/frameRenderer";
+import s from "./studio.module.css";
 
 /** Imperative handle used at checkout to snapshot the garment per view. */
 export interface ViewerApi {
@@ -36,13 +38,26 @@ interface SceneProps {
   apiRef?: React.MutableRefObject<ViewerApi | null>;
 }
 
-function GarmentScene({ spec, colorHex, view, layers, showZone, apiRef }: SceneProps) {
+function GarmentScene({
+  spec,
+  colorHex,
+  view,
+  layers,
+  showZone,
+  apiRef,
+  onReady,
+}: SceneProps & { onReady: (modelUrl: string) => void }) {
   const { scene } = useGLTF(spec.modelUrl);
   const group = useRef<THREE.Group>(null);
   const { gl, scene: rootScene, camera, size } = useThree();
 
   const views = useMemo(() => viewsOf(spec), [spec]);
   const garment = useMemo(() => bakeGarment(scene, spec), [scene, spec]);
+
+  // The model is downloaded and prepared: the loader can go.
+  useEffect(() => {
+    onReady(spec.modelUrl);
+  }, [garment, spec, onReady]);
 
   // Pull the camera back until the whole garment (arms out) fits the canvas,
   // however narrow the viewer card is. 1.87 = 1 / (2·tan(fov/2)) for fov 30°.
@@ -172,28 +187,40 @@ function GarmentScene({ spec, colorHex, view, layers, showZone, apiRef }: SceneP
 }
 
 export default function GarmentViewer(props: SceneProps) {
+  const [readyUrl, setReadyUrl] = useState<string | null>(null);
+
   return (
-    <Canvas
-      dpr={[1, 2]}
-      camera={{ position: [0, 0, 150], fov: 30 }}
-      gl={{ antialias: true, preserveDrawingBuffer: true }}
-      style={{ width: "100%", height: "100%" }}
-    >
-      <ambientLight intensity={1.3} />
-      <directionalLight position={[2, 4, 5]} intensity={1.0} />
-      <directionalLight position={[-2, 4, 5]} intensity={0.6} />
-      <directionalLight position={[2, 4, -5]} intensity={1.0} />
-      <directionalLight position={[-2, 4, -5]} intensity={0.6} />
-      <Suspense fallback={null}>
-        <GarmentScene {...props} />
-      </Suspense>
-      <OrbitControls
-        enablePan={false}
-        minDistance={70}
-        maxDistance={420}
-        minPolarAngle={Math.PI / 3}
-        maxPolarAngle={(2 * Math.PI) / 3}
-      />
-    </Canvas>
+    <>
+      <Canvas
+        dpr={[1, 2]}
+        camera={{ position: [0, 0, 150], fov: 30 }}
+        gl={{ antialias: true, preserveDrawingBuffer: true }}
+        style={{ width: "100%", height: "100%" }}
+      >
+        <ambientLight intensity={1.3} />
+        <directionalLight position={[2, 4, 5]} intensity={1.0} />
+        <directionalLight position={[-2, 4, 5]} intensity={0.6} />
+        <directionalLight position={[2, 4, -5]} intensity={1.0} />
+        <directionalLight position={[-2, 4, -5]} intensity={0.6} />
+        <Suspense fallback={null}>
+          <GarmentScene {...props} onReady={setReadyUrl} />
+        </Suspense>
+        <OrbitControls
+          enablePan={false}
+          minDistance={70}
+          maxDistance={420}
+          minPolarAngle={Math.PI / 3}
+          maxPolarAngle={(2 * Math.PI) / 3}
+        />
+      </Canvas>
+      {readyUrl !== props.spec.modelUrl && (
+        <div className={s.modelLoader} role="status">
+          <span className={s.modelLoaderRing}>
+            <Shirt size={26} aria-hidden />
+          </span>
+          Loading 3D preview…
+        </div>
+      )}
+    </>
   );
 }

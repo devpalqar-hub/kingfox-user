@@ -10,7 +10,7 @@ One **print rectangle** per garment + view (`printZones.ts`) drives everything:
 
 | Piece | File | What it does |
 |---|---|---|
-| Zone config | `printZones.ts` | centre (cm on the garment) + size (mm) per view (`front`, `back`, `left`, `right` sleeve). Size is also the 2D frame size; 1 layer unit = 1 mm. `VIEW_BASES` holds each view's projection axes and rotation. |
+| Zone config | `printZones.ts` | centre (cm on the garment) + size (mm) per view (`front`, `back`). Size is also the 2D frame size; 1 layer unit = 1 mm. `VIEW_BASES` holds each view's projection axes and rotation. |
 | Garment normalising | `garment.ts` | Bakes the GLB (skinned or not) to static meshes, centred, scaled to `realHeightCm`, front facing +Z. `body` (big meshes) is used for the print surfaces; `display` (everything, incl. collar/buttons) is rendered. |
 | Print surface | `printSurface.ts` | Height-field that follows the outermost fabric under the rectangle, projected along the view's axis (±Z chest, ±X sleeves); u/v map 1:1 to the frame. Independent of mesh topology and UVs. |
 | Frame renderer | `frameRenderer.ts` | `drawFrame()` is used for the 2D editor, the 3D texture and the 300 DPI export. |
@@ -21,18 +21,17 @@ inside the dashed boundary is exactly what lands on the garment and in the
 
 ## Garments
 
-`shirt`, `oversized`, `polo`, `hoodie`, `longsleeve` — all with front, back and both sleeve zones.
+`shirt`, `oversized`, `polo`, `hoodie`, `longsleeve` — all with front and back zones only (no sleeve printing).
 `CATEGORY_TO_GARMENT` maps the select-page category ids to these specs.
 
-Zone centres were calibrated headlessly from the baked GLB geometry (chest
-depth, per-band sleeve extents). Tees: mid-sleeve face; hoodie and long-sleeve: upper arm of the A-pose sleeve.
+Zone centres were calibrated headlessly from the baked GLB geometry (chest depth).
 
 ## QA
 
 Open the workspace and use a high-contrast image to check:
 
 - the artwork's corners land on the dashed print-area corners in 3D,
-- text reads the right way round on every view (back and both sleeves),
+- text reads the right way round on every view (front and back),
 - `createTestCardDataUrl()` in `frameRenderer.ts` still produces a numbered
   calibration card if precise checking is needed.
 
@@ -46,8 +45,7 @@ Open the workspace and use a high-contrast image to check:
 
 ## 2D garment pictures
 
-The 2D editor shows a static picture of the chosen side (front, back, left or
-right sleeve) with the dashed print boundary drawn on it. The pictures live in
+The 2D editor shows a static picture of the chosen side (front or back) with the dashed print boundary drawn on it. The pictures live in
 `public/design-studio/garments/<garment>-<view>.png` (white, shaded, transparent
 background; tinted to the garment colour in `FrameEditor`) and their boundary
 positions in `garmentImages.ts`.
