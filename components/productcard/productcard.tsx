@@ -169,7 +169,11 @@ const ProductCard = ({
           </div>
         )}
         {(isProductNew || isBestSeller) && (
-          <div className={styles.badges}>
+          <div
+            className={`${styles.badges} ${
+              !isProductNew ? styles.badgesWide : ""
+            }`}
+          >
             {isProductNew ? (
               <span className={styles.newBadge}>NEW</span>
             ) : (
