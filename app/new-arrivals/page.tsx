@@ -1,6 +1,7 @@
 "use client";
 import React, { useCallback, useState, useEffect } from "react";
 import styles from "./New-Arrivals.module.css";
+import { getSizesForCategory } from "@/lib/sizes";
 import { LuLayers, LuShieldCheck, LuRuler } from "react-icons/lu";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/context/ToastContext";
@@ -24,20 +25,6 @@ type ColorOption = {
   colorCode?: string | null;
 };
 
-const FIXED_SIZES = [
-  "XL",
-  "XXL",
-  "3XL",
-  "4XL",
-  "5XL",
-  "6XL",
-  "7XL",
-  "8XL",
-  "9XL",
-  "10XL",
-  "11XL",
-  "12XL",
-];
 
 const colorMap: Record<string, string> = {
   red: "#ef4444",
@@ -85,6 +72,15 @@ const NewArrivals = () => {
   const [availableCategories, setAvailableCategories] = useState<
     { id: number; name: string; isOnline?: boolean }[]
   >([]);
+
+  // A letter size can't apply to number-sized categories (and vice versa).
+  useEffect(() => {
+    setSize(null);
+  }, [categoryId]);
+
+  const sizeOptions = getSizesForCategory(
+    availableCategories.find((cat) => cat.id === categoryId)?.name,
+  );
 
   const [filterOpen, setFilterOpen] = useState(false);
   const [reviewMap, setReviewMap] = useState<any>({});
@@ -412,7 +408,7 @@ const NewArrivals = () => {
               <div className={styles.filterGroup}>
                 <p className={styles.filterLabel}>SIZE</p>
                 <div className={styles.sizeGrid}>
-                  {FIXED_SIZES.map((s) => (
+                  {sizeOptions.map((s) => (
                     <button
                       key={s}
                       className={`${styles.sizeBtn} ${size === s ? styles.activeSize : ""}`}
