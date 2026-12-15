@@ -163,18 +163,18 @@ const ProductCard = ({
           alternateImage ? styles.hasAlternateImage : ""
         }`}
       >
-        {(isProductNew || isBestSeller || isOffer) && (
+        {isOffer && (
+          <div className={styles.offerRibbon} aria-label="Offer">
+            <span>OFFER</span>
+          </div>
+        )}
+        {(isProductNew || isBestSeller) && (
           <div className={styles.badges}>
-            {isOffer && (
-              <span className={`${styles.newBadge} ${styles.offerBadge}`}>
-                OFFER
-              </span>
-            )}
             {isProductNew ? (
               <span className={styles.newBadge}>NEW</span>
-            ) : isBestSeller ? (
+            ) : (
               <span className={styles.newBadge}>BEST SELLER</span>
-            ) : null}
+            )}
           </div>
         )}
         <Image
