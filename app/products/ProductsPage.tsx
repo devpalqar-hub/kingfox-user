@@ -19,6 +19,8 @@ import {
 } from "@/services/wishlist.service";
 import { Product, ProductResponse } from "@/types/product";
 
+import { getSizesForCategory } from "@/lib/sizes";
+
 import styles from "./Products.module.css";
 
 type ColorOption = {
@@ -35,20 +37,6 @@ type ProductsPageProps = {
 const PRODUCTS_LIMIT = 8;
 const DEFAULT_MAX_PRICE = 5000;
 const INITIAL_PAGE = 1;
-const FIXED_SIZES = [
-  "XL",
-  "XXL",
-  "3XL",
-  "4XL",
-  "5XL",
-  "6XL",
-  "7XL",
-  "8XL",
-  "9XL",
-  "10XL",
-  "11XL",
-  "12XL",
-];
 
 const colorMap: Record<string, string> = {
   red: "#ef4444",
@@ -108,6 +96,15 @@ const ProductsPage = ({ initialData }: ProductsPageProps) => {
   const [availableCategories, setAvailableCategories] = useState<
     { id: number; name: string; isOnline?: boolean }[]
   >([]);
+
+  // A letter size can't apply to number-sized categories (and vice versa).
+  useEffect(() => {
+    setSize(null);
+  }, [categoryId]);
+
+  const sizeOptions = getSizesForCategory(
+    availableCategories.find((cat) => cat.id === categoryId)?.name,
+  );
   const [sortBy, setSortBy] = useState<SortOption>(null);
   const [filterOpen, setFilterOpen] = useState(false);
   const [reviewMap, setReviewMap] = useState<Record<number, any>>({});
@@ -545,7 +542,7 @@ const ProductsPage = ({ initialData }: ProductsPageProps) => {
             <div className={styles.filterGroup}>
               <p className={styles.filterLabel}>SIZE</p>
               <div className={styles.sizeGrid}>
-                {FIXED_SIZES.map((entry) => (
+                {sizeOptions.map((entry) => (
                   <button
                     key={entry}
                     className={`${styles.sizeBtn} ${
