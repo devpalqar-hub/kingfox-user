@@ -5,7 +5,7 @@ const Branding = () => {
   return (
     <section className={styles.brandingContainer}>
       <div className={styles.content}>
-        <h2 className={styles.hashtag}>#KINGFOXCALICUT</h2>
+        <h2 className={styles.hashtag}>#KINGFOXCLOTHING</h2>
         <p className={styles.description}>
           FOLLOW <span className={styles.handle}>@KINGFOXCLOTHINGSTORE</span> ON INSTAGRAM FOR FRESH DROPS, OVERSIZED FITS, AND STREETWEAR INSPO.
         </p>
